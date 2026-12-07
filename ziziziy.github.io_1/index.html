@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ziyang Gong — Ph.D. in Computer Engineering, Gachon University. Deep learning for physiological signals and biomedical data.">
+<title>Ziyang Gong</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+html{color-scheme:light dark}
+img{max-width:100%}
+/* layout: one centered sheet, language switch pinned top-right, print-style single column */
+:root {
+  --bg: #F3F5F8; --paper: #FFFFFF; --fg: #22272E; --fg2: #3C434D; --muted: #6B7380;
+  --navy: #152238; --accent: #2F6FB3; --accent2: #C8832B; --rule: #DDE2E8; --soft: #F4F6F9;
+  --idx-bg: #E6EFFA; --under-bg: #FBEFDF; --under-fg: #A3651C; --award-bg: #FFF4D6; --award-fg: #9C6A00;
+  --shadow: 0 1px 2px rgba(21,34,56,.06), 0 12px 32px rgba(21,34,56,.08);
+  --serif: 'Lora', 'Noto Serif KR', 'Noto Serif SC', Georgia, serif;
+  --sans: 'Inter', 'Noto Sans KR', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F141C; --paper: #171D27; --fg: #E6EAF0; --fg2: #C3CAD4; --muted: #8E97A5;
+  --navy: #DCE6F5; --accent: #7FB0E8; --accent2: #E0A357; --rule: #2A3341; --soft: #1F2733;
+  --idx-bg: #203149; --under-bg: #3A2C18; --under-fg: #E6B977; --award-bg: #3D3116; --award-fg: #F0CB7A;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.35); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F141C; --paper: #171D27; --fg: #E6EAF0; --fg2: #C3CAD4; --muted: #8E97A5;
+  --navy: #DCE6F5; --accent: #7FB0E8; --accent2: #E0A357; --rule: #2A3341; --soft: #1F2733;
+  --idx-bg: #203149; --under-bg: #3A2C18; --under-fg: #E6B977; --award-bg: #3D3116; --award-fg: #F0CB7A;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px rgba(0,0,0,.35); color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.dl { color: var(--accent); text-decoration: none; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.dl:hover { text-decoration: underline; }
+.bar .label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--paper); }
+.switch button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 600 13px/1 var(--sans); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--navy); color: var(--paper); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet { background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: clamp(22px, 5vw, 48px); }
+.cv[hidden] { display: none !important; }
+/* header */
+.head { display: grid; grid-template-columns: 112px 1fr; gap: 28px; align-items: center; padding-bottom: 20px; border-bottom: 2px solid var(--navy); }
+.photo { width: 112px; height: 150px; border: 1px solid var(--rule); border-radius: 3px; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+.photo small { font-size: 10px; letter-spacing: 0; margin-top: 4px; }
+.photo img { width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; border-radius: 3px; }
+.photo { overflow: hidden; }
+.idblock { min-width: 0; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 5.5vw, 42px); line-height: 1.08; letter-spacing: -.01em; color: var(--navy); margin: 0 0 6px; text-wrap: balance; }
+h1 .suffix { font-family: var(--sans); font-weight: 300; font-size: .42em; color: var(--muted); margin-left: 12px; letter-spacing: .02em; }
+.tagline { color: var(--accent); font-weight: 500; font-size: 16px; margin-bottom: 14px; }
+.contact { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--fg2); }
+.contact > span { display: inline-flex; align-items: center; gap: 8px; }
+.contact svg { width: 15px; height: 15px; stroke: var(--navy); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sel { user-select: all; }
+/* sections */
+h2 { font-family: var(--serif); font-weight: 600; font-size: 21px; color: var(--navy); margin: 34px 0 14px; display: flex; align-items: center; gap: 12px; }
+h2::before { content: ''; width: 7px; height: 20px; background: var(--navy); border-radius: 1px; flex: none; }
+h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+h3 { font-size: 13px; font-weight: 700; color: var(--accent); margin: 24px 0 10px; letter-spacing: .06em; text-transform: uppercase; }
+.bio { margin: 0; padding-left: 19px; font-size: 15.5px; line-height: 1.6; color: var(--fg2); max-width: 70ch; }
+.block { padding-left: 19px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; margin-bottom: 14px; }
+.row .what { min-width: 0; }
+.row .when { text-align: right; color: var(--accent); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 2px; }
+.row.cpt { margin-bottom: 8px; }
+.row.dom { grid-template-columns: 64px 1fr; margin-bottom: 8px; }
+.row.dom .when { text-align: left; color: var(--muted); font-weight: 500; }
+.deg { font-weight: 700; font-size: 16px; }
+.dom .deg { font-size: 14.5px; }
+.sch { color: var(--fg2); }
+.sub { color: var(--muted); font-size: 13.5px; font-style: italic; }
+.thesis { margin-top: 6px; font-size: 14px; font-style: italic; color: var(--fg2); padding-left: 12px; border-left: 2px solid var(--accent2); }
+.thesis span { font-style: normal; font-weight: 700; color: var(--navy); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; padding-left: 19px; }
+.grid2 > div { min-width: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.tag { background: var(--soft); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 10px; font-size: 13px; color: var(--navy); font-weight: 500; }
+.skill { margin-bottom: 10px; font-size: 14px; }
+.skill .k { font-weight: 700; color: var(--navy); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+.skill .v { color: var(--fg2); }
+.langs { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: baseline; margin: 16px 0 0 19px; padding-top: 12px; border-top: 1px dashed var(--rule); }
+.lk { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+.lang { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.lang b { color: var(--fg); margin-right: 6px; }
+/* highlights */
+.hl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; padding-left: 19px; }
+.hl .it { display: grid; grid-template-columns: 10px 1fr; gap: 0 8px; font-size: 14.5px; line-height: 1.45; }
+.hl .it > div { min-width: 0; }
+.hl .it::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); margin-top: 7px; }
+.hl b { color: var(--navy); font-size: 15.5px; }
+.hl b::after { content: '  ·  '; color: var(--accent2); font-weight: 400; }
+.hl span { color: var(--fg2); }
+@media (max-width: 560px) { .hl { grid-template-columns: 1fr; } }
+/* interests + skills */
+.interests { margin: 0; padding-left: 19px; font-size: 15px; line-height: 1.8; }
+.interests .tag { font-weight: 400; color: var(--fg); white-space: nowrap; }
+.interests .sep { color: var(--accent2); font-weight: 700; padding: 0 4px; }
+.skills { padding-left: 19px; }
+.skills .skill { display: grid; grid-template-columns: 150px 1fr; gap: 0 16px; margin-bottom: 10px; font-size: 14.5px; align-items: baseline; }
+.skills .skill > div { min-width: 0; }
+.skills .skill .k { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--navy); margin: 0; }
+.skills .skill .v { color: var(--fg2); line-height: 1.5; }
+.skills .langs { display: inline-flex; gap: 18px; flex-wrap: wrap; }
+@media (max-width: 560px) { .skills .skill { grid-template-columns: 1fr; gap: 2px; } }
+/* publications */
+ul.pubs { list-style: none; margin: 0; padding: 0; }
+ul.pubs li { display: grid; grid-template-columns: 36px 1fr; gap: 0 8px; margin-bottom: 14px; }
+ul.pubs li > div { min-width: 0; }
+.num { font-size: 12.5px; font-weight: 700; color: var(--accent2); padding-top: 3px; }
+.ptitle { font-weight: 700; font-size: 15.5px; line-height: 1.35; }
+.pauth { font-size: 14px; color: var(--fg2); margin-top: 2px; }
+.me { color: var(--navy); font-weight: 700; }
+.pmeta { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.badge { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; padding: 2px 7px; border-radius: 3px; text-transform: uppercase; }
+.badge.idx { background: var(--idx-bg); color: var(--accent); }
+.badge.role { background: var(--soft); color: var(--navy); }
+.badge.under { background: var(--under-bg); color: var(--under-fg); }
+.badge.award { background: var(--award-bg); color: var(--award-fg); text-transform: none; }
+.doi { color: var(--accent); text-decoration: none; font-style: normal; }
+.doi:hover, .doi:focus-visible { text-decoration: underline; }
+.foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; letter-spacing: .04em; }
+@media (max-width: 560px) {
+  .head { grid-template-columns: 1fr; gap: 16px; }
+  .photo { width: 96px; height: 128px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; gap: 2px; }
+  .row .when { text-align: left; }
+  .row.dom { grid-template-columns: 1fr; }
+  .bar { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) { .switch button { transition: background .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span class="label">Curriculum Vitae · 2026.12 &nbsp;·&nbsp; <a class="dl" id="dl" href="cv/Ziyang_Gong_CV_EN.pdf">PDF</a></span>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" id="btn-zh" data-lang="zh" aria-pressed="false">中文</button>
+      <button type="button" id="btn-ko" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+  <div class="sheet">
+<section class="cv" id="cv-en" lang="en" data-lang="en" hidden>
+<header class="head">
+  <div class="photo"><img src="photo.jpg" alt="Ziyang Gong"></div>
+  <div class="idblock">
+    <h1>Ziyang Gong<span class="suffix">Ph.D.</span></h1>
+    <div class="tagline">Computer Engineering  ·  AI for Physiological Signals &amp; Biomedical Data</div>
+    <div class="contact"><span><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.5 2.5 5 2.5s5-1.5 5-2.5v-4.5"/><path d="M21 10v5"/></svg>Department of Computer Engineering, Gachon University</span><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Seongnam-si, Gyeonggi-do, Republic of Korea</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="sel">gongzy0123@163.com</span></span></div>
+  </div>
+</header>
+<h2>Biography</h2>
+<p class="bio">Ph.D. in Computer Engineering from Gachon University, with an M.S. from the same department and a B.S. from Lanzhou University of Arts and Science. My research focuses on deep learning for physiological signals (EEG, ECG, PPG, EMG) and biomedical data: multimodal emotion recognition, generative data augmentation for imbalanced signals, biometric identification, seizure prediction, and medical image analysis.</p>
+<h2>Highlights</h2>
+<div class="hl"><div class="it"><div><b>10 journal articles</b><span>4 as first author</span></div></div><div class="it"><div><b>3 international conference papers</b><span>all first author</span></div></div><div class="it"><div><b>2 awards</b><span>Best Poster Award, ACM RACS 2026; Excellent Paper Award, IEEE AIPIP 2025</span></div></div><div class="it"><div><b>Journal reviewer</b><span>KSII Transactions on Internet and Information Systems</span></div></div></div>
+<h2>Education</h2>
+<div class="block"><div class="row"><div class="what"><div class="deg">Ph.D. in Computer Engineering</div><div class="sch">Gachon University, Seongnam, Republic of Korea</div><div class="thesis"><span>Thesis</span> Prototype-Conditioned Data Synthesis for Imbalanced Multi-Signal Physiological Emotion Recognition</div></div><div class="when">2024.03 – 2027.02</div></div><div class="row"><div class="what"><div class="deg">M.S. in Computer Engineering</div><div class="sch">Gachon University, Seongnam, Republic of Korea</div><div class="thesis"><span>Thesis</span> The Multi-Channel Feature Fusion Model for Epilepsy Prediction Based on Attention Mechanism</div></div><div class="when">2022.03 – 2024.02</div></div><div class="row"><div class="what"><div class="deg">B.S. in Mathematics and Applied Mathematics</div><div class="sch">Lanzhou University of Arts and Science, Lanzhou, China</div></div><div class="when">2017.09 – 2021.06</div></div></div>
+<h2>Research Interests</h2>
+<p class="interests"><span class="tag">Multimodal Physiological Signal Analysis</span><span class="sep"> · </span><span class="tag">Affective Computing &amp; Emotion Recognition</span><span class="sep"> · </span><span class="tag">Biometric &amp; Identity Recognition</span><span class="sep"> · </span><span class="tag">Disease Detection &amp; Prevention</span><span class="sep"> · </span><span class="tag">Medical Image Analysis</span><span class="sep"> · </span><span class="tag">Generative Data Augmentation</span><span class="sep"> · </span><span class="tag">Edge Computing &amp; Deep Reinforcement Learning</span></p>
+<h2>Technical Skills</h2>
+<div class="skills"><div class="skill"><div class="k">Programming &amp; Tools</div><div class="v">Python, PyTorch, LaTeX, Git</div></div><div class="skill"><div class="k">Deep Learning</div><div class="v">Multimodal fusion, attention-based sequence models, generative data augmentation, few-shot learning, computer vision, deep reinforcement learning</div></div><div class="skill"><div class="k">Signal &amp; Image Processing</div><div class="v">Biosignal processing and denoising, biosignal feature extraction, medical image segmentation and feature extraction</div></div><div class="skill"><div class="k">Languages</div><div class="v"><span class="langs"><span class="lang"><b>Chinese</b>Native</span><span class="lang"><b>English</b>IELTS 5.5</span><span class="lang"><b>Korean</b>TOPIK Level 3</span></span></div></div></div>
+<h2>Honors &amp; Awards</h2>
+<div class="block"><div class="row cpt"><div class="what"><span class="deg">Best Poster Award</span><span class="sch"> — ACM RACS 2026, Fukuoka, Japan</span></div><div class="when">2026.11</div></div><div class="row cpt"><div class="what"><span class="deg">Excellent Paper Award</span><span class="sch"> — IEEE AIPIP 2025, Shenyang, China</span></div><div class="when">2025.10</div></div></div>
+<h2>Publications</h2>
+<h3>Journal Articles  ·  10</h3>
+<ul class="pubs"><li><span class="num">J1</span><div><div class="ptitle">Beyond Class-Wise Synthesis for Imbalanced Physiological Emotion Recognition</div><div class="pauth"><b class="me">Ziyang Gong</b>, Xin Su, Yupeng Wang, Chang Choi*</div><div class="pmeta"><span class="badge under">Submitted</span><span class="badge role">First Author</span><span class="venue">IEEE Journal of Biomedical and Health Informatics (submitted 2026.12)</span></div></div></li><li><span class="num">J2</span><div><div class="ptitle">Enhanced Attention-Based Multi-Channel Feature Fusion Network for Accurate Epilepsy Prediction</div><div class="pauth"><b class="me">Ziyang Gong</b>, Junho Yoon, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">First Author</span><span class="venue">Mathematics, 14(11), 1926, 2026.06 <a class="doi" href="https://doi.org/10.3390/math14111926" target="_blank" rel="noopener">doi:10.3390/math14111926</a></span></div></div></li><li><span class="num">J3</span><div><div class="ptitle">Few-shot Classification with Feature Branches for Cow Face Recognition</div><div class="pauth">Xin Su, Qin Meng, <b class="me">Ziyang Gong</b>, Sokjoon Lee*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">Co-Author</span><span class="venue">Journal of Internet Technology, 27(1), 2026.01 <a class="doi" href="https://doi.org/10.70003/160792642026012701006" target="_blank" rel="noopener">doi:10.70003/160792642026012701006</a></span></div></div></li><li><span class="num">J4</span><div><div class="ptitle">AS-SOMTF: A Novel Multi-Task Learning Model for Water Level Prediction by Satellite Remoting</div><div class="pauth">Xin Su, Zijian Qin, Weikang Feng, <b class="me">Ziyang Gong</b>, Christian Esposito, Sokjoon Lee*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">Co-Author</span><span class="venue">Digital Communications and Networks, 11, 1554–1566, 2025 <a class="doi" href="https://doi.org/10.1016/j.dcan.2025.05.006" target="_blank" rel="noopener">doi:10.1016/j.dcan.2025.05.006</a></span></div></div></li><li><span class="num">J5</span><div><div class="ptitle">Deep Reinforcement Learning Based Latency-Energy Minimization in Smart Healthcare Network</div><div class="pauth">Xin Su, Xin Fang, Zhen Cheng, <b class="me">Ziyang Gong</b>, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">Co-Author</span><span class="venue">Digital Communications and Networks, 11, 795–805, 2025 <a class="doi" href="https://doi.org/10.1016/j.dcan.2024.06.008" target="_blank" rel="noopener">doi:10.1016/j.dcan.2024.06.008</a></span></div></div></li><li><span class="num">J6</span><div><div class="ptitle">A Secure Double Spectrum Auction Scheme</div><div class="pauth">Jiaqi Wang, Ning Lu, <b class="me">Ziyang Gong</b>, Wenbo Shi, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">Co-Author</span><span class="venue">Digital Communications and Networks, 10, 1415–1427, 2024 <a class="doi" href="https://doi.org/10.1016/j.dcan.2022.12.007" target="_blank" rel="noopener">doi:10.1016/j.dcan.2022.12.007</a></span></div></div></li><li><span class="num">J7</span><div><div class="ptitle">Electrocardiogram Identification Based on Data Generative Network and Non-Fiducial Data Processing</div><div class="pauth"><b class="me">Ziyang Gong</b>, Zhenyu Tang, Zijian Qin, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">First Author</span><span class="venue">Computers in Biology and Medicine, 173, 108333, 2024 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2024.108333" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2024.108333</a></span></div></div></li><li><span class="num">J8</span><div><div class="ptitle">System for Automatically Assessing the Likelihood of Inferior Alveolar Nerve Injury</div><div class="pauth"><b class="me">Ziyang Gong</b>, Weikang Feng, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">First Author</span><span class="venue">Computers in Biology and Medicine, 169, 107923, 2024 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2024.107923" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2024.107923</a></span></div></div></li><li><span class="num">J9</span><div><div class="ptitle">Multi-modal Biometrics Based Implicit Driver Identification System Using Multi-TF Images of ECG and EMG</div><div class="pauth">Gyuho Choi, <b class="me">Ziyang Gong</b>, Jingyi Wu, Christian Esposito, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">Co-Author</span><span class="venue">Computers in Biology and Medicine, 159, 106851, 2023 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2023.106851" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2023.106851</a></span></div></div></li><li><span class="num">J10</span><div><div class="ptitle">Edge Computing Offloading at Middle-sea Scenario for Maritime Video Surveillances</div><div class="pauth"><b class="me">Ziyang Gong</b>, Ziyi Wang, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">First Author</span><span class="venue">Journal of Internet Technology, 23(6), 2022.11 <a class="doi" href="https://doi.org/10.53106/160792642022112306021" target="_blank" rel="noopener">doi:10.53106/160792642022112306021</a></span></div></div></li></ul>
+<h3>International Conference Papers  ·  3</h3>
+<ul class="pubs"><li><span class="num">C1</span><div><div class="ptitle">Emotion Recognition Using Multi-modal Physiological Signals</div><div class="pauth"><b class="me">Ziyang Gong</b>, Namgyu Jung, Chang Choi*</div><div class="pmeta"><span class="badge idx">ACM</span><span class="badge role">First Author</span><span class="badge award">★ Best Poster Award</span><span class="venue">ACM Research in Adaptive and Convergent Systems (RACS ’26), Fukuoka, Japan, 2026.11</span></div></div></li><li><span class="num">C2</span><div><div class="ptitle">Emotion Recognition Based on Multi-Modal Physiological Signals</div><div class="pauth"><b class="me">Ziyang Gong</b>, Chang Choi*</div><div class="pmeta"><span class="badge idx">IEEE</span><span class="badge role">First Author</span><span class="badge award">★ Excellent Paper Award</span><span class="venue">IEEE Int. Conf. on Aerospace Information Perception and Intelligent Processing (AIPIP), Shenyang, China, 2025.10 <a class="doi" href="https://doi.org/10.1109/AIPIP66876.2025.11299162" target="_blank" rel="noopener">doi:10.1109/AIPIP66876.2025.11299162</a></span></div></div></li><li><span class="num">C3</span><div><div class="ptitle">User Identification in the Metaverse Based on Diffusion Optimal Convolutional Networks</div><div class="pauth"><b class="me">Ziyang Gong</b>, Saebom Lee, Pankoo Kim, Quan Bai, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">ACM</span><span class="badge role">First Author</span><span class="venue">ACM Research in Adaptive and Convergent Systems (RACS ’24), Pompei, Italy, 2024.11 <a class="doi" href="https://doi.org/10.1145/3649601.3698736" target="_blank" rel="noopener">doi:10.1145/3649601.3698736</a></span></div></div></li></ul>
+<h3>Domestic Conferences &amp; Workshops (Korea)  ·  6</h3>
+<div class="block"><div class="row dom"><div class="when">2026.08</div><div class="what"><span class="deg">A Survey of Neural Network Models for Physiological Signal-Based Emotion Recognition</span><span class="sch"> — NCISS Summer Conference (Poster)</span></div></div><div class="row dom"><div class="when">2026</div><div class="what"><span class="deg">A Comprehensive Survey on Emotion Recognition</span><span class="sch"> — 21st Workshop on Convergent and Smart Media System (CSMS)</span></div></div><div class="row dom"><div class="when">2026</div><div class="what"><span class="deg">Emotion Recognition Based on Multi-Modal Physiological Signals</span><span class="sch"> — 20th Workshop on Convergent and Smart Media System (CSMS)</span></div></div><div class="row dom"><div class="when">2025.12</div><div class="what"><span class="deg">Text-to-Video Generation: Models and Core Challenges</span><span class="sch"> — NCISS Winter Conference (Poster)</span></div></div><div class="row dom"><div class="when">2024</div><div class="what"><span class="deg">Study on Automatic Assessment of the Possibility of Inferior Alveolar Nerve Injury</span><span class="sch"> — Korean Institute of Next Generation Computing (KINGPC) Spring Conference</span></div></div><div class="row dom"><div class="when">2022</div><div class="what"><span class="deg">Real-time Identification of Empty Parking Spaces in Parking Lots</span><span class="sch"> — 14th Workshop on Convergent and Smart Media System (CSMS)</span></div></div></div>
+</section><section class="cv" id="cv-zh" lang="zh-CN" data-lang="zh" hidden>
+<header class="head">
+  <div class="photo"><img src="photo.jpg" alt="Ziyang Gong"></div>
+  <div class="idblock">
+    <h1>巩子阳<span class="suffix">Ziyang Gong, Ph.D.</span></h1>
+    <div class="tagline">计算机工程  ·  生理信号与生物医学数据的人工智能</div>
+    <div class="contact"><span><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.5 2.5 5 2.5s5-1.5 5-2.5v-4.5"/><path d="M21 10v5"/></svg>嘉泉大学 计算机工程系</span><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>韩国 京畿道 城南市</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="sel">gongzy0123@163.com</span></span></div>
+  </div>
+</header>
+<h2>个人简介</h2>
+<p class="bio">韩国嘉泉大学计算机工程博士，硕士毕业于同校同系，本科毕业于兰州文理学院。研究方向为生理信号（EEG、ECG、PPG、EMG）与生物医学数据的深度学习，包括多模态情绪识别、面向不平衡信号的生成式数据增强、生物特征身份识别、癫痫发作预测和医学图像分析。</p>
+<h2>核心亮点</h2>
+<div class="hl"><div class="it"><div><b>期刊论文 10 篇</b><span>一作 4 篇</span></div></div><div class="it"><div><b>国际会议论文 3 篇</b><span>均为第一作者</span></div></div><div class="it"><div><b>获奖 2 项</b><span>ACM RACS 2026 最佳海报奖；IEEE AIPIP 2025 优秀论文奖</span></div></div><div class="it"><div><b>期刊审稿人</b><span>KSII Transactions on Internet and Information Systems</span></div></div></div>
+<h2>教育背景</h2>
+<div class="block"><div class="row"><div class="what"><div class="deg">博士 · 计算机工程</div><div class="sch">嘉泉大学（Gachon University），韩国城南</div><div class="thesis"><span>博士论文</span> Prototype-Conditioned Data Synthesis for Imbalanced Multi-Signal Physiological Emotion Recognition</div></div><div class="when">2024.03 – 2027.02</div></div><div class="row"><div class="what"><div class="deg">硕士 · 计算机工程</div><div class="sch">嘉泉大学（Gachon University），韩国城南</div><div class="thesis"><span>硕士论文</span> The Multi-Channel Feature Fusion Model for Epilepsy Prediction Based on Attention Mechanism</div></div><div class="when">2022.03 – 2024.02</div></div><div class="row"><div class="what"><div class="deg">学士 · 数学与应用数学</div><div class="sch">兰州文理学院，中国兰州</div></div><div class="when">2017.09 – 2021.06</div></div></div>
+<h2>研究方向</h2>
+<p class="interests"><span class="tag">多模态生理信号分析</span><span class="sep"> · </span><span class="tag">情感计算与情绪识别</span><span class="sep"> · </span><span class="tag">生物特征识别与身份识别</span><span class="sep"> · </span><span class="tag">疾病检测与预防</span><span class="sep"> · </span><span class="tag">医学图像分析</span><span class="sep"> · </span><span class="tag">生成式数据增强</span><span class="sep"> · </span><span class="tag">边缘计算与深度强化学习</span></p>
+<h2>专业技能</h2>
+<div class="skills"><div class="skill"><div class="k">编程与工具</div><div class="v">Python、PyTorch、LaTeX、Git</div></div><div class="skill"><div class="k">深度学习</div><div class="v">多模态融合、注意力序列模型、生成式数据增强、小样本学习、计算机视觉、深度强化学习</div></div><div class="skill"><div class="k">信号与图像处理</div><div class="v">生物信号处理与去噪、生物信号特征提取、医学图像分割与特征提取</div></div><div class="skill"><div class="k">语言能力</div><div class="v"><span class="langs"><span class="lang"><b>中文</b>母语</span><span class="lang"><b>英语</b>雅思 5.5</span><span class="lang"><b>韩语</b>TOPIK 3 级</span></span></div></div></div>
+<h2>获奖情况</h2>
+<div class="block"><div class="row cpt"><div class="what"><span class="deg">最佳海报奖</span><span class="sch"> — ACM RACS 2026, Fukuoka, Japan</span></div><div class="when">2026.11</div></div><div class="row cpt"><div class="what"><span class="deg">优秀论文奖</span><span class="sch"> — IEEE AIPIP 2025, Shenyang, China</span></div><div class="when">2025.10</div></div></div>
+<h2>发表论文</h2>
+<h3>期刊论文  ·  10 篇</h3>
+<ul class="pubs"><li><span class="num">J1</span><div><div class="ptitle">Beyond Class-Wise Synthesis for Imbalanced Physiological Emotion Recognition</div><div class="pauth"><b class="me">Ziyang Gong</b>, Xin Su, Yupeng Wang, Chang Choi*</div><div class="pmeta"><span class="badge under">投稿中</span><span class="badge role">第一作者</span><span class="venue">IEEE Journal of Biomedical and Health Informatics (submitted 2026.12)</span></div></div></li><li><span class="num">J2</span><div><div class="ptitle">Enhanced Attention-Based Multi-Channel Feature Fusion Network for Accurate Epilepsy Prediction</div><div class="pauth"><b class="me">Ziyang Gong</b>, Junho Yoon, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">第一作者</span><span class="venue">Mathematics, 14(11), 1926, 2026.06 <a class="doi" href="https://doi.org/10.3390/math14111926" target="_blank" rel="noopener">doi:10.3390/math14111926</a></span></div></div></li><li><span class="num">J3</span><div><div class="ptitle">Few-shot Classification with Feature Branches for Cow Face Recognition</div><div class="pauth">Xin Su, Qin Meng, <b class="me">Ziyang Gong</b>, Sokjoon Lee*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">合作作者</span><span class="venue">Journal of Internet Technology, 27(1), 2026.01 <a class="doi" href="https://doi.org/10.70003/160792642026012701006" target="_blank" rel="noopener">doi:10.70003/160792642026012701006</a></span></div></div></li><li><span class="num">J4</span><div><div class="ptitle">AS-SOMTF: A Novel Multi-Task Learning Model for Water Level Prediction by Satellite Remoting</div><div class="pauth">Xin Su, Zijian Qin, Weikang Feng, <b class="me">Ziyang Gong</b>, Christian Esposito, Sokjoon Lee*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">合作作者</span><span class="venue">Digital Communications and Networks, 11, 1554–1566, 2025 <a class="doi" href="https://doi.org/10.1016/j.dcan.2025.05.006" target="_blank" rel="noopener">doi:10.1016/j.dcan.2025.05.006</a></span></div></div></li><li><span class="num">J5</span><div><div class="ptitle">Deep Reinforcement Learning Based Latency-Energy Minimization in Smart Healthcare Network</div><div class="pauth">Xin Su, Xin Fang, Zhen Cheng, <b class="me">Ziyang Gong</b>, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">合作作者</span><span class="venue">Digital Communications and Networks, 11, 795–805, 2025 <a class="doi" href="https://doi.org/10.1016/j.dcan.2024.06.008" target="_blank" rel="noopener">doi:10.1016/j.dcan.2024.06.008</a></span></div></div></li><li><span class="num">J6</span><div><div class="ptitle">A Secure Double Spectrum Auction Scheme</div><div class="pauth">Jiaqi Wang, Ning Lu, <b class="me">Ziyang Gong</b>, Wenbo Shi, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">合作作者</span><span class="venue">Digital Communications and Networks, 10, 1415–1427, 2024 <a class="doi" href="https://doi.org/10.1016/j.dcan.2022.12.007" target="_blank" rel="noopener">doi:10.1016/j.dcan.2022.12.007</a></span></div></div></li><li><span class="num">J7</span><div><div class="ptitle">Electrocardiogram Identification Based on Data Generative Network and Non-Fiducial Data Processing</div><div class="pauth"><b class="me">Ziyang Gong</b>, Zhenyu Tang, Zijian Qin, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">第一作者</span><span class="venue">Computers in Biology and Medicine, 173, 108333, 2024 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2024.108333" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2024.108333</a></span></div></div></li><li><span class="num">J8</span><div><div class="ptitle">System for Automatically Assessing the Likelihood of Inferior Alveolar Nerve Injury</div><div class="pauth"><b class="me">Ziyang Gong</b>, Weikang Feng, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">第一作者</span><span class="venue">Computers in Biology and Medicine, 169, 107923, 2024 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2024.107923" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2024.107923</a></span></div></div></li><li><span class="num">J9</span><div><div class="ptitle">Multi-modal Biometrics Based Implicit Driver Identification System Using Multi-TF Images of ECG and EMG</div><div class="pauth">Gyuho Choi, <b class="me">Ziyang Gong</b>, Jingyi Wu, Christian Esposito, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">合作作者</span><span class="venue">Computers in Biology and Medicine, 159, 106851, 2023 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2023.106851" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2023.106851</a></span></div></div></li><li><span class="num">J10</span><div><div class="ptitle">Edge Computing Offloading at Middle-sea Scenario for Maritime Video Surveillances</div><div class="pauth"><b class="me">Ziyang Gong</b>, Ziyi Wang, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">第一作者</span><span class="venue">Journal of Internet Technology, 23(6), 2022.11 <a class="doi" href="https://doi.org/10.53106/160792642022112306021" target="_blank" rel="noopener">doi:10.53106/160792642022112306021</a></span></div></div></li></ul>
+<h3>国际会议论文  ·  3 篇</h3>
+<ul class="pubs"><li><span class="num">C1</span><div><div class="ptitle">Emotion Recognition Using Multi-modal Physiological Signals</div><div class="pauth"><b class="me">Ziyang Gong</b>, Namgyu Jung, Chang Choi*</div><div class="pmeta"><span class="badge idx">ACM</span><span class="badge role">第一作者</span><span class="badge award">★ 最佳海报奖</span><span class="venue">ACM Research in Adaptive and Convergent Systems (RACS ’26), Fukuoka, Japan, 2026.11</span></div></div></li><li><span class="num">C2</span><div><div class="ptitle">Emotion Recognition Based on Multi-Modal Physiological Signals</div><div class="pauth"><b class="me">Ziyang Gong</b>, Chang Choi*</div><div class="pmeta"><span class="badge idx">IEEE</span><span class="badge role">第一作者</span><span class="badge award">★ 优秀论文奖</span><span class="venue">IEEE Int. Conf. on Aerospace Information Perception and Intelligent Processing (AIPIP), Shenyang, China, 2025.10 <a class="doi" href="https://doi.org/10.1109/AIPIP66876.2025.11299162" target="_blank" rel="noopener">doi:10.1109/AIPIP66876.2025.11299162</a></span></div></div></li><li><span class="num">C3</span><div><div class="ptitle">User Identification in the Metaverse Based on Diffusion Optimal Convolutional Networks</div><div class="pauth"><b class="me">Ziyang Gong</b>, Saebom Lee, Pankoo Kim, Quan Bai, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">ACM</span><span class="badge role">第一作者</span><span class="venue">ACM Research in Adaptive and Convergent Systems (RACS ’24), Pompei, Italy, 2024.11 <a class="doi" href="https://doi.org/10.1145/3649601.3698736" target="_blank" rel="noopener">doi:10.1145/3649601.3698736</a></span></div></div></li></ul>
+<h3>韩国国内会议及研讨会  ·  6 项</h3>
+<div class="block"><div class="row dom"><div class="when">2026.08</div><div class="what"><span class="deg">A Survey of Neural Network Models for Physiological Signal-Based Emotion Recognition</span><span class="sch"> — NCISS Summer Conference (Poster)</span></div></div><div class="row dom"><div class="when">2026</div><div class="what"><span class="deg">A Comprehensive Survey on Emotion Recognition</span><span class="sch"> — 21st Workshop on Convergent and Smart Media System (CSMS)</span></div></div><div class="row dom"><div class="when">2026</div><div class="what"><span class="deg">Emotion Recognition Based on Multi-Modal Physiological Signals</span><span class="sch"> — 20th Workshop on Convergent and Smart Media System (CSMS)</span></div></div><div class="row dom"><div class="when">2025.12</div><div class="what"><span class="deg">Text-to-Video Generation: Models and Core Challenges</span><span class="sch"> — NCISS Winter Conference (Poster)</span></div></div><div class="row dom"><div class="when">2024</div><div class="what"><span class="deg">Study on Automatic Assessment of the Possibility of Inferior Alveolar Nerve Injury</span><span class="sch"> — Korean Institute of Next Generation Computing (KINGPC) Spring Conference</span></div></div><div class="row dom"><div class="when">2022</div><div class="what"><span class="deg">Real-time Identification of Empty Parking Spaces in Parking Lots</span><span class="sch"> — 14th Workshop on Convergent and Smart Media System (CSMS)</span></div></div></div>
+</section><section class="cv" id="cv-ko" lang="ko" data-lang="ko" hidden>
+<header class="head">
+  <div class="photo"><img src="photo.jpg" alt="Ziyang Gong"></div>
+  <div class="idblock">
+    <h1>공지양<span class="suffix">Ziyang Gong, Ph.D.</span></h1>
+    <div class="tagline">컴퓨터공학  ·  생체신호 및 바이오메디컬 데이터 AI</div>
+    <div class="contact"><span><svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.5V17c0 1 2.5 2.5 5 2.5s5-1.5 5-2.5v-4.5"/><path d="M21 10v5"/></svg>가천대학교 컴퓨터공학과</span><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>경기도 성남시, 대한민국</span><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="sel">gongzy0123@163.com</span></span></div>
+  </div>
+</header>
+<h2>소개</h2>
+<p class="bio">가천대학교 컴퓨터공학 박사로, 동 대학원에서 석사학위를, 중국 란저우문리대학에서 학사학위를 취득하였습니다. 생체신호(EEG, ECG, PPG, EMG) 및 바이오메디컬 데이터를 위한 딥러닝을 연구하며, 다중모달 감정 인식, 불균형 신호를 위한 생성형 데이터 증강, 생체 인증, 발작 예측, 의료영상 분석을 다룹니다.</p>
+<h2>주요 성과</h2>
+<div class="hl"><div class="it"><div><b>학술지 논문 10편</b><span>제1저자 4편</span></div></div><div class="it"><div><b>국제 학술대회 논문 3편</b><span>모두 제1저자</span></div></div><div class="it"><div><b>수상 2건</b><span>ACM RACS 2026 최우수 포스터상; IEEE AIPIP 2025 우수논문상</span></div></div><div class="it"><div><b>학술지 심사위원</b><span>KSII Transactions on Internet and Information Systems</span></div></div></div>
+<h2>학력</h2>
+<div class="block"><div class="row"><div class="what"><div class="deg">컴퓨터공학 박사</div><div class="sch">가천대학교, 성남</div><div class="thesis"><span>학위논문</span> Prototype-Conditioned Data Synthesis for Imbalanced Multi-Signal Physiological Emotion Recognition</div></div><div class="when">2024.03 – 2027.02</div></div><div class="row"><div class="what"><div class="deg">컴퓨터공학 석사</div><div class="sch">가천대학교, 성남</div><div class="thesis"><span>학위논문</span> The Multi-Channel Feature Fusion Model for Epilepsy Prediction Based on Attention Mechanism</div></div><div class="when">2022.03 – 2024.02</div></div><div class="row"><div class="what"><div class="deg">수학 및 응용수학 학사</div><div class="sch">란저우문리대학(Lanzhou University of Arts and Science), 중국 란저우</div></div><div class="when">2017.09 – 2021.06</div></div></div>
+<h2>연구 분야</h2>
+<p class="interests"><span class="tag">다중모달 생체신호 분석</span><span class="sep"> · </span><span class="tag">감성 컴퓨팅 및 감정 인식</span><span class="sep"> · </span><span class="tag">생체 인식 및 신원 인증</span><span class="sep"> · </span><span class="tag">질병 탐지 및 예방</span><span class="sep"> · </span><span class="tag">의료영상 분석</span><span class="sep"> · </span><span class="tag">생성형 데이터 증강</span><span class="sep"> · </span><span class="tag">엣지 컴퓨팅 및 심층 강화학습</span></p>
+<h2>기술 역량</h2>
+<div class="skills"><div class="skill"><div class="k">프로그래밍 및 도구</div><div class="v">Python, PyTorch, LaTeX, Git</div></div><div class="skill"><div class="k">딥러닝</div><div class="v">다중모달 융합, 어텐션 기반 시퀀스 모델, 생성형 데이터 증강, 퓨샷 학습, 컴퓨터 비전, 심층 강화학습</div></div><div class="skill"><div class="k">신호 및 영상 처리</div><div class="v">생체신호 처리 및 잡음 제거, 생체신호 특징 추출, 의료영상 분할 및 특징 추출</div></div><div class="skill"><div class="k">어학</div><div class="v"><span class="langs"><span class="lang"><b>중국어</b>모국어</span><span class="lang"><b>영어</b>IELTS 5.5</span><span class="lang"><b>한국어</b>TOPIK 3급</span></span></div></div></div>
+<h2>수상</h2>
+<div class="block"><div class="row cpt"><div class="what"><span class="deg">최우수 포스터상</span><span class="sch"> — ACM RACS 2026, Fukuoka, Japan</span></div><div class="when">2026.11</div></div><div class="row cpt"><div class="what"><span class="deg">우수논문상</span><span class="sch"> — IEEE AIPIP 2025, Shenyang, China</span></div><div class="when">2025.10</div></div></div>
+<h2>논문 실적</h2>
+<h3>학술지 논문  ·  10편</h3>
+<ul class="pubs"><li><span class="num">J1</span><div><div class="ptitle">Beyond Class-Wise Synthesis for Imbalanced Physiological Emotion Recognition</div><div class="pauth"><b class="me">Ziyang Gong</b>, Xin Su, Yupeng Wang, Chang Choi*</div><div class="pmeta"><span class="badge under">투고 중</span><span class="badge role">제1저자</span><span class="venue">IEEE Journal of Biomedical and Health Informatics (submitted 2026.12)</span></div></div></li><li><span class="num">J2</span><div><div class="ptitle">Enhanced Attention-Based Multi-Channel Feature Fusion Network for Accurate Epilepsy Prediction</div><div class="pauth"><b class="me">Ziyang Gong</b>, Junho Yoon, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">제1저자</span><span class="venue">Mathematics, 14(11), 1926, 2026.06 <a class="doi" href="https://doi.org/10.3390/math14111926" target="_blank" rel="noopener">doi:10.3390/math14111926</a></span></div></div></li><li><span class="num">J3</span><div><div class="ptitle">Few-shot Classification with Feature Branches for Cow Face Recognition</div><div class="pauth">Xin Su, Qin Meng, <b class="me">Ziyang Gong</b>, Sokjoon Lee*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">공동저자</span><span class="venue">Journal of Internet Technology, 27(1), 2026.01 <a class="doi" href="https://doi.org/10.70003/160792642026012701006" target="_blank" rel="noopener">doi:10.70003/160792642026012701006</a></span></div></div></li><li><span class="num">J4</span><div><div class="ptitle">AS-SOMTF: A Novel Multi-Task Learning Model for Water Level Prediction by Satellite Remoting</div><div class="pauth">Xin Su, Zijian Qin, Weikang Feng, <b class="me">Ziyang Gong</b>, Christian Esposito, Sokjoon Lee*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">공동저자</span><span class="venue">Digital Communications and Networks, 11, 1554–1566, 2025 <a class="doi" href="https://doi.org/10.1016/j.dcan.2025.05.006" target="_blank" rel="noopener">doi:10.1016/j.dcan.2025.05.006</a></span></div></div></li><li><span class="num">J5</span><div><div class="ptitle">Deep Reinforcement Learning Based Latency-Energy Minimization in Smart Healthcare Network</div><div class="pauth">Xin Su, Xin Fang, Zhen Cheng, <b class="me">Ziyang Gong</b>, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">공동저자</span><span class="venue">Digital Communications and Networks, 11, 795–805, 2025 <a class="doi" href="https://doi.org/10.1016/j.dcan.2024.06.008" target="_blank" rel="noopener">doi:10.1016/j.dcan.2024.06.008</a></span></div></div></li><li><span class="num">J6</span><div><div class="ptitle">A Secure Double Spectrum Auction Scheme</div><div class="pauth">Jiaqi Wang, Ning Lu, <b class="me">Ziyang Gong</b>, Wenbo Shi, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">공동저자</span><span class="venue">Digital Communications and Networks, 10, 1415–1427, 2024 <a class="doi" href="https://doi.org/10.1016/j.dcan.2022.12.007" target="_blank" rel="noopener">doi:10.1016/j.dcan.2022.12.007</a></span></div></div></li><li><span class="num">J7</span><div><div class="ptitle">Electrocardiogram Identification Based on Data Generative Network and Non-Fiducial Data Processing</div><div class="pauth"><b class="me">Ziyang Gong</b>, Zhenyu Tang, Zijian Qin, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">제1저자</span><span class="venue">Computers in Biology and Medicine, 173, 108333, 2024 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2024.108333" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2024.108333</a></span></div></div></li><li><span class="num">J8</span><div><div class="ptitle">System for Automatically Assessing the Likelihood of Inferior Alveolar Nerve Injury</div><div class="pauth"><b class="me">Ziyang Gong</b>, Weikang Feng, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">제1저자</span><span class="venue">Computers in Biology and Medicine, 169, 107923, 2024 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2024.107923" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2024.107923</a></span></div></div></li><li><span class="num">J9</span><div><div class="ptitle">Multi-modal Biometrics Based Implicit Driver Identification System Using Multi-TF Images of ECG and EMG</div><div class="pauth">Gyuho Choi, <b class="me">Ziyang Gong</b>, Jingyi Wu, Christian Esposito, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">공동저자</span><span class="venue">Computers in Biology and Medicine, 159, 106851, 2023 <a class="doi" href="https://doi.org/10.1016/j.compbiomed.2023.106851" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2023.106851</a></span></div></div></li><li><span class="num">J10</span><div><div class="ptitle">Edge Computing Offloading at Middle-sea Scenario for Maritime Video Surveillances</div><div class="pauth"><b class="me">Ziyang Gong</b>, Ziyi Wang, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">SCI(E)</span><span class="badge role">제1저자</span><span class="venue">Journal of Internet Technology, 23(6), 2022.11 <a class="doi" href="https://doi.org/10.53106/160792642022112306021" target="_blank" rel="noopener">doi:10.53106/160792642022112306021</a></span></div></div></li></ul>
+<h3>국제 학술대회 논문  ·  3편</h3>
+<ul class="pubs"><li><span class="num">C1</span><div><div class="ptitle">Emotion Recognition Using Multi-modal Physiological Signals</div><div class="pauth"><b class="me">Ziyang Gong</b>, Namgyu Jung, Chang Choi*</div><div class="pmeta"><span class="badge idx">ACM</span><span class="badge role">제1저자</span><span class="badge award">★ 최우수 포스터상</span><span class="venue">ACM Research in Adaptive and Convergent Systems (RACS ’26), Fukuoka, Japan, 2026.11</span></div></div></li><li><span class="num">C2</span><div><div class="ptitle">Emotion Recognition Based on Multi-Modal Physiological Signals</div><div class="pauth"><b class="me">Ziyang Gong</b>, Chang Choi*</div><div class="pmeta"><span class="badge idx">IEEE</span><span class="badge role">제1저자</span><span class="badge award">★ 우수논문상</span><span class="venue">IEEE Int. Conf. on Aerospace Information Perception and Intelligent Processing (AIPIP), Shenyang, China, 2025.10 <a class="doi" href="https://doi.org/10.1109/AIPIP66876.2025.11299162" target="_blank" rel="noopener">doi:10.1109/AIPIP66876.2025.11299162</a></span></div></div></li><li><span class="num">C3</span><div><div class="ptitle">User Identification in the Metaverse Based on Diffusion Optimal Convolutional Networks</div><div class="pauth"><b class="me">Ziyang Gong</b>, Saebom Lee, Pankoo Kim, Quan Bai, Xin Su, Chang Choi*</div><div class="pmeta"><span class="badge idx">ACM</span><span class="badge role">제1저자</span><span class="venue">ACM Research in Adaptive and Convergent Systems (RACS ’24), Pompei, Italy, 2024.11 <a class="doi" href="https://doi.org/10.1145/3649601.3698736" target="_blank" rel="noopener">doi:10.1145/3649601.3698736</a></span></div></div></li></ul>
+<h3>국내 학술대회 및 워크숍  ·  6건</h3>
+<div class="block"><div class="row dom"><div class="when">2026.08</div><div class="what"><span class="deg">A Survey of Neural Network Models for Physiological Signal-Based Emotion Recognition</span><span class="sch"> — NCISS Summer Conference (Poster)</span></div></div><div class="row dom"><div class="when">2026</div><div class="what"><span class="deg">A Comprehensive Survey on Emotion Recognition</span><span class="sch"> — 21st Workshop on Convergent and Smart Media System (CSMS)</span></div></div><div class="row dom"><div class="when">2026</div><div class="what"><span class="deg">Emotion Recognition Based on Multi-Modal Physiological Signals</span><span class="sch"> — 20th Workshop on Convergent and Smart Media System (CSMS)</span></div></div><div class="row dom"><div class="when">2025.12</div><div class="what"><span class="deg">Text-to-Video Generation: Models and Core Challenges</span><span class="sch"> — NCISS Winter Conference (Poster)</span></div></div><div class="row dom"><div class="when">2024</div><div class="what"><span class="deg">Study on Automatic Assessment of the Possibility of Inferior Alveolar Nerve Injury</span><span class="sch"> — Korean Institute of Next Generation Computing (KINGPC) Spring Conference</span></div></div><div class="row dom"><div class="when">2022</div><div class="what"><span class="deg">Real-time Identification of Empty Parking Spaces in Parking Lots</span><span class="sch"> — 14th Workshop on Convergent and Smart Media System (CSMS)</span></div></div></div>
+</section>
+  </div>
+  <div class="foot">Ziyang Gong · Gachon University</div>
+</div>
+<script>
+(function(){
+  var langs=['en','zh','ko'];
+  function show(l){
+    if(langs.indexOf(l)<0) l='en';
+    langs.forEach(function(k){
+      document.getElementById('cv-'+k).hidden=(k!==l);
+      document.getElementById('btn-'+k).setAttribute('aria-pressed', k===l?'true':'false');
+    });
+    document.documentElement.lang={en:'en',zh:'zh-CN',ko:'ko'}[l];
+    document.title={en:'Ziyang Gong CV',zh:'巩子阳 简历',ko:'공지양 이력서'}[l];
+    try{localStorage.setItem('cv-lang',l);}catch(e){}
+    var dl=document.getElementById('dl'); if(dl){ dl.href='cv/Ziyang_Gong_CV_'+l.toUpperCase()+'.pdf'; dl.textContent={en:'Download PDF',zh:'下载 PDF',ko:'PDF 다운로드'}[l]; }
+  }
+  function fromHash(){ var h=(location.hash||'').replace('#',''); return langs.indexOf(h)>=0?h:null; }
+  var start=fromHash(); if(!start){ try{start=localStorage.getItem('cv-lang');}catch(e){} }
+  if(!start){ var n=(navigator.language||'en').toLowerCase(); start=n.indexOf('zh')===0?'zh':n.indexOf('ko')===0?'ko':'en'; }
+  show(start);
+  langs.forEach(function(k){ document.getElementById('btn-'+k).addEventListener('click',function(){ show(k); if(location.hash!=='#'+k) location.hash=k; }); });
+  window.addEventListener('hashchange',function(){ var h=fromHash(); if(h) show(h); });
+})();
+</script>
+</body>
+</html>
